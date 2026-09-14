@@ -443,6 +443,10 @@
                     aVal = a.frontmatter.category || '';
                     bVal = b.frontmatter.category || '';
                     break;
+                case 'project':
+                    aVal = a.frontmatter.project || '';
+                    bVal = b.frontmatter.project || '';
+                    break;
                 case 'author':
                     aVal = a.frontmatter.author || '';
                     bVal = b.frontmatter.author || '';
@@ -577,6 +581,11 @@
             catBadge.textContent = adr.frontmatter.category || '-';
             tdCategory.appendChild(catBadge);
             tr.appendChild(tdCategory);
+
+            // Project cell
+            var tdProject = document.createElement('td');
+            tdProject.textContent = adr.frontmatter.project || '-';
+            tr.appendChild(tdProject);
 
             // Author cell
             var tdAuthor = document.createElement('td');
@@ -850,6 +859,7 @@
 
         var metaItems = [
             { label: 'Category', value: fm.category || '-' },
+            { label: 'Project', value: fm.project || '-' },
             { label: 'Author', value: fm.author || '-' },
             { label: 'Project', value: fm.project || '-' },
             { label: 'Created', value: formatDate(fm.created) },

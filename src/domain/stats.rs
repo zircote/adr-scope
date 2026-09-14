@@ -151,6 +151,13 @@ impl AdrStatistics {
             let _ = writeln!(output, "By Category: {}", parts.join(", "));
         }
 
+        // Project breakdown (top 5)
+        if !self.by_project.is_empty() {
+            let top = Self::top_n(&self.by_project, 5);
+            let parts: Vec<String> = top.iter().map(|(k, v)| format!("{k} ({v})")).collect();
+            let _ = writeln!(output, "By Project: {}", parts.join(", "));
+        }
+
         // Author breakdown (top 5)
         if !self.by_author.is_empty() {
             let top = Self::top_n(&self.by_author, 5);
@@ -486,12 +493,14 @@ mod tests {
         let fm1 = Frontmatter::new("ADR 1")
             .with_status(Status::Accepted)
             .with_category("architecture")
+            .with_project("project-alpha")
             .with_author("Alice")
             .with_created(date!(2025 - 01 - 15));
 
         let fm2 = Frontmatter::new("ADR 2")
             .with_status(Status::Proposed)
             .with_category("api")
+            .with_project("project-beta")
             .with_author("Bob")
             .with_created(date!(2025 - 06 - 20));
 
@@ -521,6 +530,7 @@ mod tests {
 
         assert!(summary.contains("Total: 2 records"));
         assert!(summary.contains("By Category:"));
+        assert!(summary.contains("By Project:"));
         assert!(summary.contains("Authors:"));
         assert!(summary.contains("Date Range:"));
     }
