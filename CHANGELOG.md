@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **[Viewer]**: The graph view now honours the active filters
+  - It drew every record and every edge regardless of the facets, contradicting the "N of M records" count above it
+  - A placeholder node stays while the record referencing it survives the filter
+  - An empty result now says "No ADRs match the current filters" instead of "No relationships to display"
+
 ### Added
 
 - **[Docs]**: Add comprehensive dependencies reference documentation
