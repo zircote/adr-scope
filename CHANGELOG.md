@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **[Viewer]**: Surface the `project` facet that was already parsed and filtered
+  - New sortable **Project** column in the list view, and a Project row in the detail panel
+  - `stats` now reports `By Project`, in both the summary and the Markdown output
+  - The list view scrolls horizontally instead of overflowing on narrow windows
+
 - **[Docs]**: Add comprehensive dependencies reference documentation
   - Complete catalog of all external dependencies with purposes
   - Version constraints and update policy

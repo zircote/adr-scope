@@ -196,6 +196,15 @@ fn format_markdown(stats: &AdrStatistics) -> String {
         }
     }
 
+    if !stats.by_project.is_empty() {
+        let _ = writeln!(output, "\n## By Project\n");
+        let _ = writeln!(output, "| Project | Count |");
+        let _ = writeln!(output, "|---------|-------|");
+        for (project, count) in &stats.by_project {
+            let _ = writeln!(output, "| {project} | {count} |");
+        }
+    }
+
     if !stats.by_author.is_empty() {
         let _ = writeln!(output, "\n## By Author\n");
         let _ = writeln!(output, "| Author | Count |");

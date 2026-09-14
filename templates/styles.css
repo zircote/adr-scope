@@ -523,6 +523,7 @@ table {
 /* View Containers */
 .view-container {
     min-height: 400px;
+    overflow-x: auto;
 }
 
 /* ============================================================================
